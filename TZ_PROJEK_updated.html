@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="TZ PROJEK: website pribadi, kuis 10 pertanyaan, impian masa depan, dan penerjemah bahasa.">
+<meta name="author" content="M Afan Wijaya">
+<title>TZ PROJEK | Personal Website</title>
+<style>
+:root{--bg:#080d18;--panel:#121e30;--blue:#53adff;--muted:#aab8ca;--line:#293e59;--green:#6ee7b7}
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+html{scroll-behavior:smooth}body{background:var(--bg);color:#fff;line-height:1.65}
+header{position:sticky;top:0;z-index:5;background:#101a2b;border-bottom:1px solid var(--line);padding:14px 5%;display:flex;justify-content:space-between;align-items:center;gap:14px}
+.logo{font-size:22px;font-weight:800;color:var(--blue);letter-spacing:2px}
+nav{display:flex;gap:13px;flex-wrap:wrap}nav a{color:#fff;text-decoration:none;font-size:13px}nav a:hover{color:var(--blue)}
+.hero{min-height:65vh;padding:65px 20px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:radial-gradient(circle,#18375c,var(--bg) 70%)}
+.tag{border:1px solid var(--blue);color:var(--blue);border-radius:30px;padding:5px 14px;margin-bottom:18px;font-size:12px;letter-spacing:1px}
+h1{font-size:clamp(40px,9vw,72px);letter-spacing:3px}h1 span,h2{color:var(--blue)}
+.hero p{max-width:620px;color:var(--muted);margin-top:12px}
+.btn,button{display:inline-block;background:#1677ed;color:#fff;border:0;border-radius:8px;padding:11px 16px;text-decoration:none;cursor:pointer;font-weight:600}
+button:hover,.btn:hover{background:#095fc8}.btn{margin-top:20px}
+section{padding:58px 6%;text-align:center}h2{font-size:clamp(25px,5vw,32px);margin-bottom:8px}
+.subtitle{color:var(--muted);margin-bottom:20px}
+.card{max-width:900px;margin:18px auto;background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:24px;text-align:left}
+input,select,textarea{width:100%;background:#091525;color:#fff;border:1px solid #344d6c;border-radius:9px;padding:12px;font-size:15px;margin-top:7px}
+textarea{min-height:125px;resize:vertical;line-height:1.5}
+label{display:block;color:#d9e7f8;font-size:14px;margin-top:12px}
+.actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:13px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
+.output{background:#091525;border:1px solid #344d6c;border-radius:9px;min-height:110px;padding:14px;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;color:#c5e2ff;margin-top:9px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.question{margin:23px 0}.question h3{font-size:16px;margin-bottom:10px}.options{display:flex;flex-wrap:wrap;gap:9px}
+.options button{background:#1c304a;border:1px solid #405a79}.options button.selected{background:#1677ed;border-color:#9bcfff}
+#result{color:#9bd0ff;margin-top:17px}.credit{font-size:20px;font-weight:bold;letter-spacing:3px;color:var(--blue);margin:12px 0}
+footer{text-align:center;background:#101a2b;padding:28px 15px;color:var(--muted);border-top:1px solid var(--line)}
+.small-link{color:#9bd0ff;overflow-wrap:anywhere}
+@media(max-width:650px){header{flex-direction:column}nav{justify-content:center;gap:10px}section{padding:45px 5%}.grid2{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">TZ PROJEK.</div>
+  <nav><a href="#home">Home</a><a href="#about">About</a><a href="#translator">Translator</a><a href="#questions">Pertanyaan</a><a href="#future">Masa Depan</a><a href="#credit">Credit</a></nav>
+</header>
+<main>
+<div class="hero" id="home">
+  <div class="tag">WELCOME TO MY WEBSITE</div>
+  <h1>TZ <span>PROJEK</span></h1>
+  <p>Website pribadi untuk mengenal diri, menjelajahi bahasa, menjawab pertanyaan, dan menuliskan impian masa depan.</p>
+  <a class="btn" href="#visitor">MULAI</a>
+</div>
+
+<section id="visitor">
+  <h2>WELCOME!</h2>
+  <p class="subtitle">Sebelum mulai, tuliskan nama yang ingin ditampilkan.</p>
+  <div class="card">
+    <label for="visitorName">Nama kamu</label>
+    <input id="visitorName" maxlength="40" placeholder="Masukkan nama di sini...">
+    <div class="actions"><button id="saveName">MASUK KE WEBSITE</button></div>
+    <p id="welcomeText" style="color:#9bd0ff;margin-top:12px" aria-live="polite">Selamat datang di TZ PROJEK!</p>
+  </div>
+</section>
+
+<section id="about">
+  <h2>ABOUT TZ PROJEK</h2>
+  <div class="card">
+    <h3>Welcome to TZ PROJEK</h3>
+    <p style="color:var(--muted);margin-top:8px">Website pribadi yang menggabungkan profil pengunjung, penerjemah bahasa, sepuluh pertanyaan, dan catatan impian sepuluh tahun ke depan.</p>
+  </div>
+</section>
+
+<section id="translator">
+  <h2>LANGUAGE TRANSLATOR</h2>
+  <p class="subtitle">Terjemahkan Indonesia ↔ Inggris dan coba kosakata/kalimat Lampung.</p>
+  <div class="card">
+    <div class="grid2">
+      <div><label for="direction">Arah terjemahan</label>
+        <select id="direction"><option value="id|en">Indonesia → English</option><option value="en|id">English → Indonesia</option><option value="id|lampung">Indonesia → Lampung</option></select>
+      </div>
+      <div><label for="lampungDialect">Dialek Lampung</label>
+        <select id="lampungDialect"><option value="api">Lampung Api (Dialek A)</option><option value="nyo">Lampung Nyo (Dialek O)</option></select>
+      </div>
+    </div>
+    <label for="inputText">Teks yang ingin diterjemahkan</label>
+    <textarea id="inputText" placeholder="Ketik atau tempel kalimat di sini..."></textarea>
+    <div class="actions">
+      <button id="translateBtn">TERJEMAHKAN</button>
+      <button id="copyBtn" type="button">SALIN HASIL</button>
+      <button id="clearBtn" type="button">HAPUS</button>
+    </div>
+    <label>HASIL TERJEMAHAN</label>
+    <div class="output" id="output" aria-live="polite">Hasil terjemahan akan muncul di sini.</div>
+    <p class="note" id="status">Terjemahan Inggris menggunakan layanan online dan memerlukan internet. Lampung memakai daftar kosakata dan contoh kalimat yang tersedia; hasil kalimat panjang belum tentu lengkap atau alami.</p>
+  </div>
+  <div class="card">
+    <h3>Catatan tentang Bahasa Lampung</h3>
+    <p class="note">Bahasa Lampung memiliki ragam dialek. Fitur Lampung pada website ini adalah bantuan belajar berbasis kosakata/frasa yang disusun, bukan penerjemah AI penuh. Kata yang belum dikenal akan dibiarkan apa adanya agar website tidak mengarang terjemahan.</p>
+    <p style="margin-top:12px">Kamus resmi daring: <a class="small-link" href="https://kamuslampung.kemendikdasmen.go.id/" target="_blank" rel="noopener">Kamus Bahasa Lampung — Kantor Bahasa Provinsi Lampung</a>.</p>
+  </div>
+</section>
+
+<section id="questions">
+  <h2>10 QUESTIONS ABOUT YOU</h2>
+  <p class="subtitle">Pilih satu jawaban untuk setiap pertanyaan. Jawaban ditampilkan di halaman ini saja.</p>
+  <div class="card" id="questionCard">
+    <div class="question"><h3>1. Apa kegiatan favoritmu?</h3><div class="options"><button type="button" data-q="0">Gaming</button><button type="button" data-q="0">Musik</button><button type="button" data-q="0">Olahraga</button><button type="button" data-q="0">Membaca</button></div></div>
+    <div class="question"><h3>2. Musik apa yang paling kamu sukai?</h3><div class="options"><button type="button" data-q="1">Hip-Hop</button><button type="button" data-q="1">Pop</button><button type="button" data-q="1">Rock</button><button type="button" data-q="1">R&amp;B</button></div></div>
+    <div class="question"><h3>3. Apa yang paling menarik bagimu?</h3><div class="options"><button type="button" data-q="2">Teknologi</button><button type="button" data-q="2">Sepak bola</button><button type="button" data-q="2">Film</button><button type="button" data-q="2">Seni</button></div></div>
+    <div class="question"><h3>4. Apa yang kamu lakukan saat waktu luang?</h3><div class="options"><button type="button" data-q="3">Bermain game</button><button type="button" data-q="3">Mendengarkan musik</button><button type="button" data-q="3">Menonton film</button><button type="button" data-q="3">Belajar hal baru</button></div></div>
+    <div class="question"><h3>5. Bidang pekerjaan apa yang menarik bagimu?</h3><div class="options"><button type="button" data-q="4">Pengusaha</button><button type="button" data-q="4">Kreator</button><button type="button" data-q="4">Programmer</button><button type="button" data-q="4">Profesional lainnya</button></div></div>
+    <div class="question"><h3>6. Mata pelajaran apa yang paling kamu sukai?</h3><div class="options"><button type="button" data-q="5">Matematika</button><button type="button" data-q="5">IPA</button><button type="button" data-q="5">Bahasa</button><button type="button" data-q="5">IPS</button><button type="button" data-q="5">Seni/Olahraga</button></div></div>
+    <div class="question"><h3>7. Hal apa yang paling ingin kamu pelajari?</h3><div class="options"><button type="button" data-q="6">Coding</button><button type="button" data-q="6">Bahasa asing</button><button type="button" data-q="6">Musik</button><button type="button" data-q="6">Bisnis</button><button type="button" data-q="6">Hal lainnya</button></div></div>
+    <div class="question"><h3>8. Kamu lebih suka menghabiskan waktu dengan cara apa?</h3><div class="options"><button type="button" data-q="7">Sendiri</button><button type="button" data-q="7">Keluarga</button><button type="button" data-q="7">Teman</button><button type="button" data-q="7">Komunitas</button></div></div>
+    <div class="question"><h3>9. Apa kekuatan yang ingin kamu kembangkan?</h3><div class="options"><button type="button" data-q="8">Percaya diri</button><button type="button" data-q="8">Kreativitas</button><button type="button" data-q="8">Disiplin</button><button type="button" data-q="8">Komunikasi</button></div></div>
+    <div class="question"><h3>10. Apa yang paling penting bagimu saat menentukan tujuan?</h3><div class="options"><button type="button" data-q="9">Keluarga</button><button type="button" data-q="9">Pendidikan</button><button type="button" data-q="9">Kemandirian</button><button type="button" data-q="9">Membantu orang lain</button></div></div>
+    <div class="actions"><button id="showAnswers">LIHAT JAWABAN</button><button id="resetAnswers" type="button">ULANGI</button></div>
+    <div id="result" aria-live="polite"></div>
+  </div>
+</section>
+
+<section id="future">
+  <h2>MY FUTURE — 10 YEARS FROM NOW</h2>
+  <p class="subtitle">Tuliskan gambaran dirimu sepuluh tahun dari sekarang.</p>
+  <div class="card">
+    <label for="futureDream">Sepuluh tahun ke depan, aku ingin...</label>
+    <textarea id="futureDream" placeholder="Contoh: Sepuluh tahun ke depan, aku ingin menyelesaikan pendidikan, memiliki pekerjaan yang kusukai, terus belajar, dan membuat keluargaku bangga."></textarea>
+    <label for="futureSteps">Apa langkah yang bisa mulai kamu lakukan dari sekarang?</label>
+    <textarea id="futureSteps" placeholder="Tuliskan langkah kecil yang ingin kamu mulai..."></textarea>
+    <div class="actions"><button id="saveFuture">SIMPAN TULISAN</button><button id="copyFuture" type="button">SALIN TULISAN</button></div>
+    <p class="note" id="futureStatus">Tulisan hanya tersimpan sementara selama halaman ini terbuka. Salin jika ingin menyimpannya.</p>
+  </div>
+</section>
+
+<section id="credit">
+  <h2>WEBSITE CREDIT</h2>
+  <div class="card" style="text-align:center">
+    <p>Created &amp; Developed By</p>
+    <div class="credit">M AFAN WIJAYA<br>A F F A N</div>
+    <p class="note">TZ PROJEK © 2026</p>
+  </div>
+</section>
+</main>
+<footer>TZ PROJEK — Personal Website &amp; Language Learning<br>Created by M Afan Wijaya — A F F A N</footer>
+
+<script>
+const $ = id => document.getElementById(id);
+$('saveName').addEventListener('click',()=>{
+  const name=$('visitorName').value.trim();
+  $('welcomeText').textContent=name ? `Halo, ${name}! Selamat datang di TZ PROJEK.` : 'Silakan masukkan nama terlebih dahulu.';
+});
+const input=$('inputText'), output=$('output'), statusText=$('status');
+const lampungApi={
+ 'saya':'nyak','aku':'nyak','kamu':'niku','apa':'api','mau':'haga','ingin':'haga',
+ 'makan':'mengan','rumah':'lamban','air':'wai','sekolah':'sekulah','pergi':'lapah',
+ 'kita':'gham','kami':'sikam','dia':'iyo','sudah':'ghadu','belum':'dang',
+ 'tolong':'tulung','ambilkan':'akukko','itu':'sina','ibu':'makku','sedang':'lagi',
+ 'di':'di','pasar':'pasagh','tidur':'pedom','dan':'jama','baik':'_api_baik_'
+};
+const lampungNyo={
+ 'saya':'nyak','aku':'nyak','kamu':'nikeu','apa':'api','mau':'ago','ingin':'ago',
+ 'makan':'mengan','rumah':'lamban','sekolah':'sekulah','pergi':'dak','kita':'gham',
+ 'kami':'sikam','dia':'iyo','sudah':'ghadeu','belum':'dang','tidur':'pedem',
+ 'dan':'jama','di':'di','pasar':'pasar'
+};
+const phraseApi=[
+ [/^saya mau makan$/i,'Nyak haga mengan'],
+ [/^saya mau ke sekolah$/i,'Nyak haga mit sekulah'],
+ [/^kita pergi ke pasar$/i,'Gham lapah mit pasagh'],
+ [/^mari kita sholat di masjid$/i,'Lapah gham sholat di masjid'],
+ [/^apa kabar\??$/i,'Api kabar?'],
+ [/^kamu sudah makan\??$/i,'Niku ghadu mengan?'],
+ [/^saya lapar$/i,'Nyak betoh'],
+ [/^saya mau tidur dulu$/i,'Nyak haga pedom pay'],
+ [/^apa yang bisa saya bantu\??$/i,'Api si dapok ku bantu?']
+];
+const phraseNyo=[
+ [/^saya mau ke sekolah$/i,'Nyak ago dak sekulah'],
+ [/^kamu sudah makan\??$/i,'Nikeu ghadeu mengan?'],
+ [/^saya mau tidur dulu$/i,'Nyak ago pedem pay']
+];
+function translateLampung(text,dialect){
+ const phrases=dialect==='api'?phraseApi:phraseNyo;
+ for(const [pattern,result] of phrases){if(pattern.test(text.trim()))return {text:result,partial:false};}
+ const dict=dialect==='api'?lampungApi:lampungNyo;
+ let unknown=[];
+ const converted=text.replace(/[A-Za-zÀ-ÿ]+|[0-9]+|[^\sA-Za-zÀ-ÿ0-9]+|\s+/g,token=>{
+   if(!/^[A-Za-zÀ-ÿ]+$/.test(token))return token;
+   const key=token.toLowerCase();
+   if(dict[key])return /^[A-Z]/.test(token)?dict[key][0].toUpperCase()+dict[key].slice(1):dict[key];
+   unknown.push(token);return token;
+ });
+ return {text:converted,partial:unknown.length>0,unknown:[...new Set(unknown)]};
+}
+async function translateText(){
+ const text=input.value.trim();
+ if(!text){output.textContent='Masukkan teks terlebih dahulu.';return;}
+ const direction=$('direction').value;
+ output.textContent='Sedang menerjemahkan...';
+ try{
+  if(direction==='id|lampung'){
+   const result=translateLampung(text,$('lampungDialect').value);
+   output.textContent=result.text+(result.partial?'\n\nCatatan: beberapa kata belum ada di daftar kosakata dan dibiarkan dalam bahasa asli ('+result.unknown.join(', ')+'). Hasil perlu diperiksa penutur Bahasa Lampung.':'');
+   statusText.textContent='Selesai menggunakan kosakata/frasa yang tersedia. Ini bukan terjemahan otomatis penuh.';
+  }else{
+   const [source,target]=direction.split('|');
+   const url='https://api.mymemory.translated.net/get?q='+encodeURIComponent(text)+'&langpair='+source+'|'+target;
+   const response=await fetch(url);
+   if(!response.ok)throw new Error('Layanan terjemahan sedang tidak merespons.');
+   const data=await response.json();
+   const translated=data?.responseData?.translatedText;
+   if(!translated)throw new Error('Hasil terjemahan kosong.');
+   output.textContent=translated;
+   statusText.textContent='Terjemahan online selesai. Periksa konteks, nama, dan tata bahasanya.';
+  }
+ }catch(error){output.textContent='Terjemahan belum berhasil. Periksa internet atau coba lagi nanti.';statusText.textContent=error.message;}
+}
+$('direction').addEventListener('change',()=>{
+ const lampung=$('direction').value==='id|lampung';
+ $('lampungDialect').disabled=!lampung;
+ $('lampungDialect').style.opacity=lampung?'1':'.5';
+ if(input.value.trim())translateText();
+});
+$('lampungDialect').disabled=true;$('lampungDialect').style.opacity='.5';
+$('translateBtn').addEventListener('click',translateText);
+$('copyBtn').addEventListener('click',async()=>{
+ try{await navigator.clipboard.writeText(output.textContent);statusText.textContent='Hasil disalin.';}
+ catch{statusText.textContent='Tidak bisa menyalin otomatis. Tekan lama hasil lalu pilih Salin.';}
+});
+$('clearBtn').addEventListener('click',()=>{input.value='';output.textContent='Hasil terjemahan akan muncul di sini.';statusText.textContent='Kolom sudah dibersihkan.';});
+const answers=Array(10).fill(null);
+document.querySelectorAll('.options button').forEach(button=>button.addEventListener('click',()=>{
+ const index=Number(button.dataset.q);answers[index]=button.textContent;
+ button.parentElement.querySelectorAll('button').forEach(item=>item.classList.remove('selected'));button.classList.add('selected');
+}));
+$('showAnswers').addEventListener('click',()=>{
+ if(answers.some(a=>a===null)){$('result').textContent='Jawab semua 10 pertanyaan terlebih dahulu.';return;}
+ const safeName=$('visitorName').value.trim();
+ $('result').innerHTML='<h3>HASIL JAWABAN'+(safeName?' — '+escapeHTML(safeName):'')+'</h3>'+answers.map((a,i)=>`<p>${i+1}. ${escapeHTML(a)}</p>`).join('')+'<p>Terima kasih sudah mengisi pertanyaan TZ PROJEK!</p>';
+});
+$('resetAnswers').addEventListener('click',()=>{
+ answers.fill(null);document.querySelectorAll('.options button').forEach(b=>b.classList.remove('selected'));$('result').textContent='Jawaban telah direset.';
+});
+function escapeHTML(value){return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+$('saveFuture').addEventListener('click',()=>{
+ $('futureStatus').textContent=($('futureDream').value.trim()||$('futureSteps').value.trim())?'Tulisan sudah ditampilkan di kolom dan siap disalin.':'Tuliskan impian atau langkahmu terlebih dahulu.';
+});
+$('copyFuture').addEventListener('click',async()=>{
+ const text='MY FUTURE — 10 YEARS FROM NOW\n'+$('futureDream').value+'\n\nLANGKAH DARI SEKARANG\n'+$('futureSteps').value;
+ try{await navigator.clipboard.writeText(text);$('futureStatus').textContent='Tulisan impian berhasil disalin.';}
+ catch{$('futureStatus').textContent='Gagal menyalin otomatis. Tekan lama tulisan lalu pilih Salin.';}
+});
+</script>
+</body>
+</html>
